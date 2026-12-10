@@ -170,10 +170,99 @@ a {
   color: var(--orange);
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
 .nav nav {
   display: flex;
   align-items: center;
   gap: 24px;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.socials a:hover {
+  color: var(--orange);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-btn {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* Três barras desenhadas com a barra do meio + ::before e ::after; viram um X quando aberto */
+.menu-btn span,
+.menu-btn span::before,
+.menu-btn span::after {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  margin-left: -10px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.menu-btn span {
+  top: 50%;
+  margin-top: -1px;
+}
+
+.menu-btn span::before,
+.menu-btn span::after {
+  content: "";
+  left: 0;
+  margin-left: 0;
+}
+
+.menu-btn span::before {
+  top: -6px;
+}
+
+.menu-btn span::after {
+  top: 6px;
+}
+
+.menu-btn[aria-expanded="true"] span {
+  background: transparent;
+}
+
+.menu-btn[aria-expanded="true"] span::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] span::after {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .nav nav a:not(.btn) {
@@ -843,8 +932,45 @@ a {
 
 /* ---------- Responsivo e acessibilidade ---------- */
 @media (max-width: 760px) {
-  .nav nav a:not(.btn) {
+  .nav-right {
+    gap: 8px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  /* No celular o menu vira um painel que abre embaixo do cabeçalho */
+  .nav nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 20px;
+    background: #000;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .nav nav.open {
+    display: flex;
+  }
+
+  .nav nav a:not(.btn) {
+    padding: 14px 4px;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav nav .btn {
+    justify-content: center;
+    margin-top: 16px;
+    padding: 14px 18px;
+    font-size: 1rem;
   }
 
   .hero {
